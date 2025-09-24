@@ -19,7 +19,7 @@ const Header = ({ setIsSidebarOpen }: { setIsSidebarOpen: (isOpen: boolean) => v
           <div className="flex items-center">
             <Image src="/logo_app.png" alt="PyroTrack Logo" width={50} height={50} />
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-              PyroTrack
+              PyroNet
             </h1>
           </div>
         </div>

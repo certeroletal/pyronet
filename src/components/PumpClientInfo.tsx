@@ -8,8 +8,8 @@ interface PumpClientInfoProps {
 // DataRow component for consistent display
 const DataRow = ({ label, value }: { label: string; value: string | number }) => (
   <div className="flex justify-between items-baseline p-3 bg-gray-50 rounded-lg shadow-sm">
-    <span className="font-medium text-gray-600 text-base">{label}:</span>
-    <span className="text-gray-900 font-bold text-base">{value}</span>
+    <span className="font-medium text-gray-600 text-xs sm:text-base">{label}:</span>
+    <span className="text-gray-900 font-bold text-xs sm:text-base">{value}</span>
   </div>
 );
 

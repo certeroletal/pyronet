@@ -21,6 +21,18 @@ const BatteryIcon = () => (
   </svg>
 );
 
+const VoltageIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  </svg>
+);
+
+const AmperageIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0v6m-3-2.5h3m-3 2.5H7m9 0h-3m3 0v-6a1.5 1.5 0 00-3 0v6m3-2.5h-3" />
+  </svg>
+);
+
 interface RealtimeStatusCardProps {
   pump: PumpSystem;
 }
@@ -60,18 +72,21 @@ export default function RealtimeStatusCard({ pump }: RealtimeStatusCardProps) {
 
   const selectorStatus = getSelectorStatus();
 
-  const DataRow = ({ label, value, unit = '' }: { label: string; value: string | number; unit?: string }) => (
+  // Reverted DataRow to original layout
+  const DataRow = ({ label, value, unit = '', Icon }: { label: string; value: string | number; unit?: string; Icon?: React.ElementType }) => (
     <div className="flex justify-between items-baseline">
-      <span className="font-medium text-gray-600 text-base">{label}:</span>
-      <span className="text-gray-900 font-bold text-base">{value} {unit}</span>
+      <span className="font-medium text-gray-600 text-xs sm:text-sm flex items-center">
+        {Icon && <Icon />} {label}:
+      </span>
+      <span className="text-gray-900 font-bold text-xs sm:text-sm">{value} {unit}</span>
     </div>
   );
 
-  // Modified StatusIndicator to color the text
+  // Reverted StatusIndicator to original layout
   const StatusIndicator = ({ label, hasAlarm }: { label: string; hasAlarm: boolean }) => (
     <div className="flex justify-between items-center">
-      <span className="font-medium text-gray-600 text-base">{label}:</span>
-      <span className={`ml-2 font-bold text-base ${hasAlarm ? 'text-red-500' : 'text-green-500'}`}>
+      <span className="font-medium text-gray-600 text-xs sm:text-sm">{label}:</span>
+      <span className={`ml-2 font-bold text-xs sm:text-sm ${hasAlarm ? 'text-red-500' : 'text-green-500'}`}>
         {hasAlarm ? 'Alarma' : 'Normal'}
       </span>
     </div>
@@ -81,7 +96,7 @@ export default function RealtimeStatusCard({ pump }: RealtimeStatusCardProps) {
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
       {/* Header */}
       <div className="bg-gray-800 p-4">
-        <h2 className="text-lg font-bold text-white flex items-center">
+        <h2 className="text-base font-bold text-white flex items-center">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
@@ -93,58 +108,66 @@ export default function RealtimeStatusCard({ pump }: RealtimeStatusCardProps) {
       <div className="p-6 flex flex-col gap-6">
         {/* Selector Status */}
         <div className="space-y-3">
-          <h3 className="font-semibold text-gray-700 text-md flex items-center">
-            <TachometerIcon />
-            Estado del Selector
+          <h3 className="font-semibold text-gray-700 text-xs flex justify-between items-center"> {/* Changed flex items-center to flex justify-between items-center */}
+            <span className="flex items-center">
+              <TachometerIcon />
+              Estado del Selector:
+            </span>
+            <span className={`${selectorStatus.color} text-xs sm:text-sm`}>{selectorStatus.status}</span> {/* Removed ml-1 as justify-between will handle spacing */}
           </h3>
-          {/* Changed to DataRow-like structure and smaller font */} 
-          <div className="flex justify-between items-baseline">
-            <span className="font-medium text-gray-600 text-base">Estado:</span>
-            <span className={`text-base font-bold ${selectorStatus.color}`}>{selectorStatus.status}</span>
-          </div>
         </div>
 
         {/* Pressure Section */}
         <div className="space-y-3">
-          <h3 className="font-semibold text-gray-700 text-md flex items-center">
-            <TachometerIcon />
-            Presión del Sistema
+          <h3 className="font-semibold text-gray-700 text-xs flex justify-between items-center">
+            <span className="flex items-center">
+              <TachometerIcon />
+              Presión del Sistema:
+            </span>
+            <span className="text-gray-900 font-bold text-xs sm:text-sm">{presion_sistema} PSI</span>
           </h3>
-          {/* Changed to DataRow-like structure and smaller font */} 
-          <div className="flex justify-between items-baseline">
-            <span className="font-medium text-gray-600 text-base">Presión:</span>
-            <span className="text-base font-bold text-gray-900">{presion_sistema} <span className="text-base font-medium">PSI</span></span>
-          </div>
         </div>
 
         {/* Engine Status Section */}
         <div className="space-y-3">
-          <h3 className="font-semibold text-gray-700 text-md flex items-center">
-            <EngineIcon />
-            Estado del Motor
+          {/* Presión de Aceite */} 
+          <h3 className="font-semibold text-gray-700 text-xs flex justify-between items-center">
+            <span className="flex items-center">
+              <EngineIcon /> {/* Moved EngineIcon here */} 
+              Presión de Aceite:
+            </span>
+            <span className={`ml-2 font-bold text-xs sm:text-sm ${alarma_presion_aceite !== 0 ? 'text-red-500' : 'text-green-500'}`}>
+              {alarma_presion_aceite !== 0 ? 'Alarma' : 'Normal'}
+            </span>
           </h3>
-          <StatusIndicator label="Presión de Aceite" hasAlarm={alarma_presion_aceite !== 0} />
-          <StatusIndicator label="Temperatura" hasAlarm={alarma_temperatura_motor !== 0} />
+          {/* Temperatura */} 
+          <h3 className="font-semibold text-gray-700 text-xs flex justify-between items-center">
+            <span className="flex items-center">
+              <EngineIcon /> {/* Moved EngineIcon here */} 
+              Temperatura:
+            </span>
+            <span className={`ml-2 font-bold text-xs sm:text-sm ${alarma_temperatura_motor !== 0 ? 'text-red-500' : 'text-green-500'}`}>
+              {alarma_temperatura_motor !== 0 ? 'Alarma' : 'Normal'}
+            </span>
+          </h3>
         </div>
 
-        {/* Battery 1 Section */}
+        {/* Battery Banks Section */}
         <div className="space-y-3">
-          <h3 className="font-semibold text-gray-700 text-md flex items-center">
+          <h3 className="font-semibold text-gray-700 text-xs flex items-center">
             <BatteryIcon />
-            Batería 1
+            Bancos de Baterías
           </h3>
-          <DataRow label="Voltaje" value={voltaje_bateria_1} unit="V" />
-          <DataRow label="Amperaje" value={corriente_b1} unit="A" />
-        </div>
-
-        {/* Battery 2 Section */}
-        <div className="space-y-3">
-          <h3 className="font-semibold text-gray-700 text-md flex items-center">
-            <BatteryIcon />
-            Batería 2
-          </h3>
-          <DataRow label="Voltaje" value={voltaje_bateria_2} unit="V" />
-          <DataRow label="Amperaje" value={corriente_b2} unit="A" />
+          <div className="ml-6 space-y-2">
+            <h4 className="font-medium text-gray-600 text-xs">Batería 1</h4>
+            <DataRow label="Voltaje" value={voltaje_bateria_1} unit="V" Icon={VoltageIcon} />
+            <DataRow label="Amperaje" value={corriente_b1} unit="A" Icon={AmperageIcon} />
+          </div>
+          <div className="ml-6 space-y-2">
+            <h4 className="font-medium text-gray-600 text-xs">Batería 2</h4>
+            <DataRow label="Voltaje" value={voltaje_bateria_2} unit="V" Icon={VoltageIcon} />
+            <DataRow label="Amperaje" value={corriente_b2} unit="A" Icon={AmperageIcon} />
+          </div>
         </div>
       </div>
     </div>

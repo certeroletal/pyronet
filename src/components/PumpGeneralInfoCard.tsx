@@ -28,20 +28,10 @@ export default function PumpGeneralInfoCard({ pump }: PumpGeneralInfoCardProps) 
       <DataRow label="Fabricante" value={pump.fabricante} />
       <DataRow label="Capacidad (GPM)" value={pump.capacidad.gpm} />
       <DataRow label="Capacidad (PSI)" value={pump.capacidad.psi} />
-      {pump.documentacion_adjunta && pump.documentacion_adjunta.length > 0 && (
-        <div className="pt-4 mt-4 border-t border-gray-200">
-          <h3 className="mb-3 font-semibold text-gray-700 text-base">Documentación Adjunta</h3>
-          <ul className="list-disc pl-5 space-y-1 text-base"> {/* Added text-base here */}
-            {pump.documentacion_adjunta.map((doc, index) => (
-              <li key={index}>
-                <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">
-                  {doc.nombre}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+
+      
+
+      
     </div>
   );
 }

@@ -8,10 +8,10 @@ const HeaderIcon = () => (
 );
 
 // DataRow component for consistent display
-const DataRow = ({ label, value }: { label: string; value: string | number }) => (
+const DataRow = ({ label, value, unit = '' }: { label: string; value: string | number; unit?: string }) => (
   <div className="flex justify-between items-baseline">
-    <span className="font-medium text-gray-600 text-base">{label}:</span>
-    <span className="text-gray-900 font-bold text-base">{value}</span>
+    <span className="font-medium text-gray-600 text-xs sm:text-base">{label}:</span>
+    <span className="text-gray-900 font-bold text-xs sm:text-base">{value} {unit}</span>
   </div>
 );
 
@@ -29,10 +29,36 @@ export default function PumpEquipmentInfo({ pump }: PumpEquipmentInfoProps) {
           <DataRow label="Marca" value={equipo.marca} />
           <DataRow label="Modelo" value={equipo.modelo} />
           <DataRow label="Serie" value={equipo.serie} />
-          {equipo.horas_inicio !== undefined && <DataRow label="Horas Inicio" value={equipo.horas_inicio} />} 
-          {equipo.horas_final !== undefined && <DataRow label="Horas Final" value={equipo.horas_final} />} 
+          {equipo.tipo !== 'MOTOR' && equipo.horas_inicio !== undefined && <DataRow label="Horas Inicio" value={equipo.horas_inicio} />} 
+          {equipo.tipo !== 'MOTOR' && equipo.horas_final !== undefined && <DataRow label="Horas Final" value={equipo.horas_final} />} 
+
+          {/* Conditionally render Datos de Placa if this is the "BOMBA PRINCIPAL" */}
+          {equipo.tipo === 'BOMBA PRINCIPAL' && pump.datos_placa && (
+            <div className=""> {/* Removed pt-4 mt-4 border-t border-gray-200 */} 
+              <DataRow label="GPM" value={pump.datos_placa.gpm} />
+              <DataRow label="RPM" value={pump.datos_placa.rpm} />
+              <DataRow label="Presión 100%" value={pump.datos_placa.presion_100_porciento} unit="PSI" />
+              <DataRow label="Presión 150%" value={pump.datos_placa.presion_150_porciento} unit="PSI" />
+              <DataRow label="Presión Máx." value={pump.datos_placa.max_presion} unit="PSI" />
+            </div>
+          )}
         </div>
       ))}
+
+      {pump.documentacion_adjunta && pump.documentacion_adjunta.length > 0 && (
+        <div className="pt-4 mt-4 border-t border-gray-200">
+          <h3 className="mb-3 font-semibold text-gray-700 text-base">Documentación Adjunta</h3>
+          <ul className="list-disc pl-5 space-y-1 text-base"> {/* Added text-base here */}
+            {pump.documentacion_adjunta.map((doc, index) => (
+              <li key={index}>
+                <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">
+                  {doc.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

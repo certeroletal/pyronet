@@ -90,19 +90,13 @@ export default function PumpDetailsPage() {
           </button>
         </div>
         <div className="flex flex-col gap-4 sm:gap-6">
-          <CollapsibleCard title="Información del Cliente">
+          <CollapsibleCard title="Información de la Planta">
             <PumpClientInfo pump={pumpSystem} />
           </CollapsibleCard>
-          <CollapsibleCard title="Información General de la Bomba">
-            <PumpGeneralInfoCard pump={pumpSystem} />
-          </CollapsibleCard>
-          <CollapsibleCard title="Datos de Placa">
-            <PumpPlateData pump={pumpSystem} />
-          </CollapsibleCard>
-          <CollapsibleCard title="Motor en Funcionamiento">
-            <PumpMotorData pump={pumpSystem} />
-          </CollapsibleCard>
-          <CollapsibleCard title="Equipos">
+          
+          
+          
+          <CollapsibleCard title="Información General de Sala de Bombas RCI">
             <PumpEquipmentInfo pump={pumpSystem} />
           </CollapsibleCard>
         </div>
